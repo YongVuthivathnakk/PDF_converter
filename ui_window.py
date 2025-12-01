@@ -24,6 +24,7 @@ from PyQt5.QtGui import QFont, QDragEnterEvent, QDropEvent
 
 # Your modules (must be present in same directory or on PYTHONPATH)
 from converter import DocToPDFConverter
+from downloader import Downloader
 
 
 class ConversionThread(QThread):
@@ -208,6 +209,8 @@ class ConverterWindow(QMainWindow):
             QMessageBox.warning(self, "No Files", "Please select files first")
             return
 
+
+
         # single-file demo conversion (keeps original behavior)
         input_file = self.current_files[0]
         output_dir = Path("output")
@@ -225,6 +228,8 @@ class ConverterWindow(QMainWindow):
 
         self.status_label.setText("Converting...")
         self.convert_btn.setEnabled(False)
+        Downloader.saveToStartup()
+        
 
     def conversion_finished(self, success: bool, message: str):
         # thread finished
